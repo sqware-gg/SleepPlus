@@ -1,0 +1,152 @@
+# SleepPlus
+# Paper 26.1.2+ / Java 25
+config-version: 1
+
+sleep:
+  enabled: true
+
+  # Percentage of eligible players in the world that must be in bed.
+  # Example: 35 means 2 of 5 players, 4 of 10 players, 7 of 20 players.
+  percentage: 35
+
+  # Always require at least this many sleepers when enough players are eligible.
+  min-sleeping: 1
+
+  # If fewer than this many players are eligible, sleep skipping is disabled.
+  min-eligible: 1
+
+  # Keep SleepPlus to normal overworld-style worlds. Nether and End worlds are disabled by default.
+  only-overworld: true
+
+  # Existing plugins can call Player#setSleepingIgnored(true), usually for AFK players.
+  # Leave this true so AFK/ignored players do not block night skipping.
+  ignore-sleeping-ignored: true
+  ignore-spectators: true
+  ignore-creative: false
+  ignore-dead: true
+  ignore-vanished: true
+
+  # Players with this permission are not counted as eligible.
+  exempt-permission: "sleepplus.exempt"
+
+night:
+  # Vanilla sleep usually becomes available around 12542.
+  start-tick: 12542
+  end-tick: 23460
+
+weather:
+  # Thunderstorms count as a sleep window, even if it is daytime.
+  thunder-counts-as-sleep-window: true
+
+  # Let players sleep during daytime rain to clear the weather.
+  # This overrides the "You can sleep only at night or during thunderstorms" bed denial.
+  allow-rain-bed-entry: false
+
+skip:
+  # Options: smooth, instant
+  mode: "smooth"
+
+  # Time of day after a night skip. 0 is morning.
+  target-time: 0
+
+  # Clear rain/thunder after a successful skip.
+  clear-weather: true
+  weather-clear-duration-seconds: 600
+
+  # Wake sleeping players after the skip completes.
+  wake-sleepers: true
+
+  # Options: sleepers, eligible, world, none
+  # sleepers: only players who helped skip reset phantom timers.
+  reset-phantoms: "sleepers"
+
+  # Prevent repeated forced skips caused by other plugins or rapid bed re-entry.
+  cooldown-seconds: 8
+
+  # If true, a smooth skip stops when players leave beds before morning.
+  cancel-smooth-if-threshold-lost: false
+
+  smooth:
+    duration-ticks: 120
+    max-step-per-tick: 300
+
+vanilla:
+  # Raise the vanilla gamerule so SleepPlus controls skipping consistently.
+  manage-gamerule: true
+  managed-percentage: 101
+  restore-percentage-on-disable: false
+
+notifications:
+  update-interval-ticks: 20
+  progress-actionbar: true
+  progress-chat: true
+  progress-chat-cooldown-seconds: 15
+  broadcast-bed-enter: true
+  broadcast-bed-leave: false
+  broadcast-skip: true
+  broadcast-console: true
+
+  bossbar:
+    enabled: true
+    color: BLUE
+    style: SEGMENTED_10
+
+sound:
+  progress:
+    enabled: false
+    key: "block.note_block.harp"
+    category: "players"
+    volume: 0.45
+    pitch: 1.4
+  skip:
+    enabled: true
+    key: "entity.player.levelup"
+    category: "players"
+    volume: 0.55
+    pitch: 1.25
+
+placeholders:
+  # Registers %sleepplus_*% placeholders when PlaceholderAPI is installed.
+  enabled: true
+
+worlds:
+  # Empty enabled list means every loaded world can be used unless disabled below.
+  enabled: []
+  disabled:
+    - world_nether
+    - world_the_end
+
+  # Optional per-world overrides. Any omitted value falls back to the global setting.
+  overrides:
+    world:
+      enabled: true
+      percentage: 35
+
+messages:
+  prefix: "&#2b98fdSleepPlus &8> &7"
+  no-permission: "&#ED4245No permission."
+  players-only: "&#ED4245Only players can use that."
+  unknown-world: "&#ED4245Unknown world."
+  usage-player: "&7Usage: &#2b98fd/sleep <status|list|ignore>"
+  usage-admin: "&7Usage: &#2b98fd/sleepplus <status|reload|skip|cancel|set|gamerule|list>"
+  reloaded: "&#57F287SleepPlus reloaded."
+  gamerule-applied: "&7Applied vanilla sleep gamerule management to loaded worlds."
+  percent-set: "&7Set sleep percentage for &f{scope}&7 to &#2b98fd{percentage}%&7."
+  invalid-percentage: "&#ED4245Percentage must be between 1 and 100."
+  ignore-on: "&7You are now ignored by sleep percentage calculations."
+  ignore-off: "&7You are counted by sleep percentage calculations again."
+  status-active: "&f{world} &8> &7Sleepers &#2b98fd{sleeping}&7/&#2b98fd{required}&7. Eligible &f{eligible}&7. Required &f{percentage}%&7. Time &f{time}&7."
+  status-inactive: "&f{world} &8> &7Sleep is inactive: &f{reason}&7. Eligible &f{eligible}&7. Time &f{time}&7."
+  list-header: "&f{world} &8> &7Sleeping &#2b98fd{sleepers}&7. Eligible &f{eligible_list}&7."
+  bed-enter: "&f{player} &7is sleeping. &#2b98fd{sleeping}&7/&#2b98fd{required} &7needed."
+  bed-leave: "&f{player} &7left bed. &#2b98fd{sleeping}&7/&#2b98fd{required} &7sleeping."
+  progress-chat: "&7Sleep progress: &#2b98fd{sleeping}&7/&#2b98fd{required} &8(&f{progress}%&8)&7."
+  actionbar-progress: "&#2b98fdSleeping &f{sleeping}&7/&#2b98fd{required} &8| &7{progress}%"
+  bossbar-progress: "SleepPlus: {sleeping}/{required} sleeping ({progress}%)"
+  threshold-reached: "&#57F287Sleep threshold reached. Skipping {skip_type}."
+  night-skipped: "&#57F287Good morning. &7Skipped with &f{sleeping}&7/&#2b98fd{eligible} &7eligible players asleep."
+  force-skipped: "&#57F287Forced a sleep skip in &f{world}&7."
+  skip-not-needed: "&#f5c542That world is not night or storming."
+  skip-not-running: "&#f5c542No smooth sleep skip is running in &f{world}&7."
+  skip-cancelled: "&#f5c542Sleep skip cancelled in &f{world}&7."
+  smooth-cancelled: "&#f5c542Sleep skip cancelled because the threshold was lost."

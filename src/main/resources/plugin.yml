@@ -1,0 +1,46 @@
+name: SleepPlus
+version: 0.1.0
+main: dev.sleepplus.SleepPlusPlugin
+api-version: '26.2'
+author: SQWARE / Conflict
+website: https://sqware.gg
+description: Percentage sleep, weather clearing, and night-skip quality-of-life tools for Paper servers.
+softdepend:
+  - PlaceholderAPI
+commands:
+  sleep:
+    description: View sleep status and manage your sleep participation.
+    usage: /sleep
+    aliases:
+      - sleepstatus
+      - rest
+  sleepplus:
+    description: Manage SleepPlus.
+    usage: /sleepplus
+    aliases:
+      - slp
+      - sleepadmin
+permissions:
+  sleepplus.status:
+    description: Allows viewing sleep status.
+    default: true
+  sleepplus.list:
+    description: Allows viewing eligible sleepers.
+    default: true
+  sleepplus.ignore:
+    description: Allows a player to opt out of sleep percentage calculations.
+    default: true
+  sleepplus.notify:
+    description: Receives SleepPlus progress notifications.
+    default: true
+  sleepplus.exempt:
+    description: Exempts the player from sleep percentage calculations.
+    default: false
+  sleepplus.admin:
+    description: Allows administrative SleepPlus commands.
+    default: op
+    children:
+      sleepplus.status: true
+      sleepplus.list: true
+      sleepplus.ignore: true
+      sleepplus.notify: true
